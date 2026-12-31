@@ -25,6 +25,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);co
 @media(max-width:600px){form.f>input,form.f>select,form.f>button,.f>label{width:100%}}
 @media screen{.off{display:none!important}}.pg{margin-top:10px}.pick{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.sel{padding:6px 9px;min-width:36px;background:none;color:inherit}#main .pick input,#allm{width:auto}
 .org{padding:6px 0 14px;border-bottom:1px solid var(--line)}.org p{margin:6px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}@media(min-width:800px){.grid{grid-template-columns:repeat(12,1fr)}}.m{display:block;min-width:0;text-align:center;padding:6px 2px;font-size:12px;border:1px solid var(--line);border-radius:8px}.m.paid{background:#17734a;color:#fff}.m.due{background:#c62828;color:#fff}
+.bahaya{border-color:var(--out);color:var(--out)}
 @media print{header,.np{display:none!important}body{background:#fff;color:#000}}
 </style></head><body>
 <header><img id="logo" alt="" hidden><h1 id="nama">Memuat…</h1><div id="menu"><button id="mb" aria-haspopup="true">Menu ▾</button><nav id="nav" hidden></nav></div></header>
@@ -34,7 +35,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);co
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-const API='https://script.google.com/macros/s/AKfycbwdReNQRBvYenDmX0eFZoy8ofImrWsLAxmpD_goHQT3qp-T-6zjt439VdoG1ude-c4R/exec';
+const API='https://script.google.com/macros/s/AKfycbxYZy3Twp0KuwVOwo_iykVmcINjkdOwNw3YEjs31cRrQ-x2Hp0VWk9Az1ihcToOtlLE/exec';
 const BLN='Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des'.split(' ');
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const rp=n=>'Rp '+Number(n).toLocaleString('id-ID'), today=()=>new Date().toLocaleDateString('sv');
@@ -64,11 +65,11 @@ const views={
   'Dana Keluar':()=>kas('keluar'),
   Iuran(){const aktif=D.anggota.filter(a=>!a.hapus), names=anggotaTahun();
     let h=admin?`<form class="box" id="fi"><h2>Input iuran</h2><input class="cari" placeholder="Cari anggota"><div class="pl">${aktif.map(a=>`<label class="pick"><input type="checkbox" name="anggota" value="${esc(a.id)}"> ${esc(a.nama)} <small>${esc(a.sekolah)}</small></label>`).join('')}</div><p><label><input type="checkbox" id="allm"> Pilih semua anggota</label> <b id="jml">0 dipilih</b></p><div class="f"><input name="tahun" type="number" value="${th}" required><input name="jumlah" type="number" min="1" placeholder="Nominal per bulan" required><input name="tanggal" type="date" value="${today()}" required></div><p class="f">${BLN.map((b,i)=>`<label><input type="checkbox" name="bulan" value="${i+1}">${b}</label>`).join('')}<label><input type="checkbox" id="all">Semua</label></p><button class="p">Simpan iuran</button></form>`:'';
-    return h+`<div class="box"><h2>Rekap iuran <input id="th" type="number" value="${th}" style="width:100px"></h2><div class="f"><button type="button" data-pdf="rekap">PDF rekap ${th}</button><button type="button" data-pdf="lunas">PDF lunas 1 tahun</button><button type="button" data-pdf="belum">PDF belum lunas</button></div><p><span class="due">✕ merah</span> = belum dibayar</p>${admin?`<p>Klik kotak bulan untuk menandai bayar atau membatalkan. Nominal per bulan: <input id="nom" type="number" min="1" value="${esc(localStorage.nom||'')}"></p>`:''}<p><input class="cari" placeholder="Cari nama atau sekolah"></p><div class="pl">${names.map(a=>{let tot=0;const sel=BLN.map((b,i)=>{const r=bayar(a,i);if(r)tot+=r.jumlah;const due=!r&&th+'-'+String(i+1).padStart(2,'0')<=today().slice(0,7), tag=admin&&(r||!a.hapus)?'button':'div';return `<${tag} class="m ${r?'paid':due?'due':''}" ${tag==='div'?'':r?`data-del="${esc(r.id)}"`:`data-pay="${esc(a.id)}|${i+1}"`}>${b}<br>${r?r.jumlah.toLocaleString('id-ID'):due?'✕':'-'}</${tag}>`}).join('');return `<div class="org" data-q="${esc(a.nama+' '+a.sekolah)}"><p><b>${esc(a.nama)}</b> <small>${esc(a.sekolah)}</small><br>Total ${rp(tot)}</p><div class="grid">${sel}</div></div>`}).join('')}</div>${names.length?'':'<p>Belum ada anggota.</p>'}</div>`},
+    return h+`<div class="box"><h2>Rekap iuran <input id="th" type="number" value="${th}" style="width:100px"></h2><div class="f"><button type="button" data-pdf="rekap">PDF rekap ${th}</button><button type="button" data-pdf="lunas">PDF lunas 1 tahun</button><button type="button" data-pdf="belum">PDF belum lunas</button>${admin?`<button type="button" class="bahaya" data-hi="">Hapus semua iuran ${th}</button>`:''}</div>${admin?`<p class="f"><button type="button" id="tplI">Unduh format Excel iuran ${th}</button><label>Upload iuran <input type="file" id="xi" accept=".xlsx,.xls"></label></p>`:''}<p><span class="due">✕ merah</span> = belum dibayar</p>${admin?`<p>Klik kotak bulan untuk menandai bayar atau membatalkan. Nominal per bulan: <input id="nom" type="number" min="1" value="${esc(localStorage.nom||'')}"></p>`:''}<p><input class="cari" placeholder="Cari nama atau sekolah"></p><div class="pl">${names.map(a=>{let tot=0;const sel=BLN.map((b,i)=>{const r=bayar(a,i);if(r)tot+=r.jumlah;const due=!r&&th+'-'+String(i+1).padStart(2,'0')<=today().slice(0,7), tag=admin&&(r||!a.hapus)?'button':'div';return `<${tag} class="m ${r?'paid':due?'due':''}" ${tag==='div'?'':r?`data-del="${esc(r.id)}"`:`data-pay="${esc(a.id)}|${i+1}"`}>${b}<br>${r?r.jumlah.toLocaleString('id-ID'):due?'✕':'-'}</${tag}>`}).join('');return `<div class="org" data-q="${esc(a.nama+' '+a.sekolah)}"><p><b>${esc(a.nama)}</b> <small>${esc(a.sekolah)}</small><br>Total ${rp(tot)} ${admin&&tot?`<button type="button" class="bahaya" data-hi="${esc(a.id)}">Hapus iuran ${th}</button>`:''}</p><div class="grid">${sel}</div></div>`}).join('')}</div>${names.length?'':'<p>Belum ada anggota.</p>'}</div>`},
   'Data Anggota'(){const m=em||{}, l=D.anggota.filter(a=>!a.hapus);
     return `<form class="box f" id="fm"><h2 style="width:100%">${em?'Edit':'Tambah'} anggota</h2><input name="nomor" placeholder="Nomor" value="${esc(m.nomor)}"><input name="nuptk" placeholder="NUPTK (jika ada)" value="${esc(m.nuptk)}" inputmode="numeric"><input name="nip" placeholder="NIP (jika ada)" value="${esc(m.nip)}" inputmode="numeric"><input name="nama" placeholder="Nama" value="${esc(m.nama)}" required><input name="sekolah" placeholder="Asal sekolah" value="${esc(m.sekolah)}"><input name="status" list="st" placeholder="Status kepegawaian" value="${esc(m.status)}"><datalist id="st"><option>PNS<option>PPPK<option>PPPK Paruh Waktu<option>GTY<option>Honorer</datalist><button class="p">Simpan</button>${em?'<button type="button" id="batal">Batal</button>':''}</form><div class="box"><h2>Impor dari Excel</h2><p>Kolom: Nomor, NIP, NUPTK, Nama, Asal Sekolah, Status Kepegawaian. Format kolom NIP dan NUPTK sebagai Teks.</p><div class="f"><button id="tpl">Unduh template</button><input type="file" id="xl" accept=".xlsx,.xls,.csv"></div></div><div class="box"><h2>Daftar anggota (${l.length})</h2><p class="f"><button type="button" data-ex="xlsx">Unduh Excel</button><button type="button" data-ex="pdf">Unduh PDF</button></p><input class="cari" placeholder="Cari nomor, NIP, NUPTK, nama, sekolah, status"><div class="w"><table><tr><th>Nama<th>Nomor<th>NIP<th>NUPTK<th>Asal Sekolah<th>Status<th></tr>${l.map(a=>`<tr><td>${esc(a.nama)}<td>${esc(a.nomor||'-')}<td>${esc(a.nip||'-')}<td>${esc(a.nuptk||'-')}<td>${esc(a.sekolah)}<td>${esc(a.status||'-')}<td><button data-em="${esc(a.id)}">Edit</button> <button data-xm="${esc(a.id)}">Hapus</button>`).join('')}</table></div></div>`},
   Arsip(){return `<form class="box np" id="fa"><h2>Buat arsip laporan</h2><div class="f"><button type="button" id="setahun">Setahun ${th}</button><label>Dari <input type="month" name="dari" value="${pv?.dari||th+'-01'}" required></label><label>Sampai <input type="month" name="sampai" value="${pv?.sampai||th+'-12'}" required></label><button class="p">Preview</button></div></form>${pv?report():''}<div class="box np"><h2>Arsip tersimpan</h2><div class="pl">${D.arsip.map(a=>`<p class="f">${esc(a.dari)} s.d. ${esc(a.sampai)} (dibuat ${esc(a.dibuat.slice(0,10))}) <button data-open="${esc(a.id)}">Lihat</button><button data-rm="${esc(a.id)}">Hapus</button></p>`).join('')||'<p>Belum ada arsip.</p>'}</div></div>`},
-  Pengaturan(){const s=D.setting;return `<form class="box" id="fs"><h2>Organisasi</h2><p><input name="nama" value="${esc(s.nama)}" required></p><p>Logo <input type="file" name="logo" accept="image/*"> <label><input type="checkbox" name="nologo">Hapus logo</label></p><button class="p">Simpan pengaturan</button></form><div class="box"><h2>Backup dan restore</h2><div class="f"><button id="bk">Unduh backup</button><label>Restore dari file <input type="file" id="rs" accept=".json"></label></div></div><form class="box f" id="fp"><h2 style="width:100%">Ganti password</h2><input type="password" name="lama" placeholder="Password lama" autocomplete="current-password" required><input type="password" name="baru" minlength="8" placeholder="Password baru (min. 8)" autocomplete="new-password" required><input type="password" name="ulang" placeholder="Ulangi password baru" autocomplete="new-password" required><button>Ganti password</button></form>`}
+  Pengaturan(){const s=D.setting;return `<form class="box" id="fs"><h2>Organisasi</h2><p><input name="nama" value="${esc(s.nama)}" required></p><p>Logo <input type="file" name="logo" accept="image/*"> <label><input type="checkbox" name="nologo">Hapus logo</label></p><button class="p">Simpan pengaturan</button></form><div class="box"><h2>Backup dan restore</h2><div class="f"><button id="bk">Unduh backup</button><label>Restore dari file <input type="file" id="rs" accept=".json"></label></div></div><form class="box f" id="fp"><h2 style="width:100%">Ganti password</h2><input type="password" name="lama" placeholder="Password lama" autocomplete="current-password" required><input type="password" name="baru" minlength="8" placeholder="Password baru (min. 8)" autocomplete="new-password" required><input type="password" name="ulang" placeholder="Ulangi password baru" autocomplete="new-password" required><button>Ganti password</button></form><form class="box f" id="fr"><h2 style="width:100%">Reset semua data</h2><p style="width:100%">Menghapus seluruh transaksi, iuran, anggota, arsip, nama organisasi, dan logo. Password admin tetap. Backup diunduh otomatis lebih dulu.</p><input type="password" name="pass" placeholder="Password admin" autocomplete="current-password" required><button class="bahaya">Reset semua data</button></form>`}
 };
 function kas(j){
   const e=edit||{};
@@ -146,6 +147,20 @@ document.onclick=e=>{
   if(!e.target.closest('#menu')) $('#nav').hidden=true;
   const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
   if(b.id==='mb'){$('#nav').hidden=!$('#nav').hidden;return}
+  if(d.hi!==undefined){
+    const n=D.transaksi.filter(r=>r.periode.startsWith(th+'-')&&(!d.hi||r.anggota===d.hi)).length;
+    const nama=d.hi?D.anggota.find(a=>a.id===d.hi).nama:'SEMUA anggota';
+    if(!n) alert('Tidak ada iuran tahun '+th);
+    else if(confirm(`Hapus ${n} pembayaran iuran ${th} milik ${nama}? Saldo akan berkurang.`)){if(!d.hi)unduh();call('hapusIuran',{tahun:th,anggota:d.hi})}
+    return;
+  }
+  if(b.id==='tplI'){
+    const l=D.anggota.filter(a=>!a.hapus);
+    if(!l.length) return alert('Belum ada anggota');
+    const s=XLSX.utils.aoa_to_sheet([['No','Nama','Asal Sekolah',...BLN,'ID (jangan diubah)'],...l.map((a,n)=>[n+1,a.nama,a.sekolah,...BLN.map((_,i)=>bayar(a,i)?.jumlah??''),a.id])]);
+    s['!cols']=[5,32,30,...BLN.map(()=>10),38].map(wch=>({wch}));
+    const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,s,'Iuran '+th);XLSX.writeFile(w,'format-iuran-'+th+'.xlsx');return;
+  }
   if(d.ex){eksporAnggota(d.ex);return}
   if(d.pdf){pdf(d.pdf);return}
   if(d.pg){pg[d.pg]+=+d.s;paginate();return}
@@ -176,6 +191,24 @@ function preview(dari,sampai){
 }
 document.onchange=async e=>{
   const t=e.target;
+  if(t.id==='xi'&&t.files[0]){
+    try{const w=XLSX.read(await t.files[0].arrayBuffer()), nm=w.SheetNames[0], thn=(nm.match(/^Iuran (\d{4})$/)||[])[1];
+      if(!thn) throw Error('Gunakan file format iuran dari aplikasi (nama sheet "Iuran TAHUN").');
+      const sudah=new Set(D.transaksi.map(r=>r.anggota+'|'+r.periode)), list=[];
+      XLSX.utils.sheet_to_json(w.Sheets[nm],{defval:''}).forEach((r,n)=>{
+        const a=D.anggota.find(x=>!x.hapus&&x.id===String(r['ID (jangan diubah)']));
+        BLN.forEach((bl,i)=>{
+          const v=String(r[bl]??'').trim(); if(!v||v==='-') return;
+          if(!a) throw Error('Baris '+(n+2)+': anggota tidak dikenali. Unduh format terbaru.');
+          if(!/^(\d+|(rp\s*)?\d{1,3}([.,]\d{3})*)$/i.test(v)||!(+v.replace(/\D/g,'')>0)) throw Error('Baris '+(n+2)+', '+bl+': nominal "'+v+'" tidak valid');
+          if(!sudah.has(a.id+'|'+thn+'-'+String(i+1).padStart(2,'0'))) list.push({anggota:a.id,bulan:i+1,jumlah:+v.replace(/\D/g,'')});
+        });
+      });
+      if(!list.length) alert('Tidak ada pembayaran baru');
+      else if(confirm(`Simpan ${list.length} pembayaran iuran ${thn}, total ${rp(list.reduce((s,x)=>s+x.jumlah,0))}?`)){th=+thn;if(await call('imporIuran',{tahun:thn,tanggal:today(),list}))alert('Upload iuran selesai')}
+    }catch(err){alert(err.message)}
+    t.value='';
+  }
   if(t.id==='nom') localStorage.nom=t.value;
   if(t.id==='allm') document.querySelectorAll('.pick:has([name=anggota])').forEach(l=>{if(l.textContent.toLowerCase().includes(t.closest('form').querySelector('.cari').value.toLowerCase()))l.firstChild.checked=t.checked});
   if(t.name==='anggota'||t.id==='allm') $('#jml').textContent=document.querySelectorAll('[name=anggota]:checked').length+' dipilih';
@@ -215,6 +248,7 @@ document.onsubmit=async e=>{
     if(f.id==='fi'){th=+o.tahun;const anggota=q.getAll('anggota'),bulan=q.getAll('bulan'),awal=D.transaksi.length;
       if(!anggota.length||!bulan.length)alert('Pilih anggota dan bulan');
       else if(await call('iuran',{...o,anggota,bulan}))alert((D.transaksi.length-awal)+' pembayaran disimpan. Bulan yang sudah lunas dilewati.')}
+    if(f.id==='fr'&&confirm('Yakin menghapus SEMUA data? Tindakan ini tidak bisa dibatalkan.')){unduh();if(await call('reset',o))alert('Semua data sudah dihapus')}
     if(f.id==='fa'){if(o.dari>o.sampai)alert('Periode terbalik');else{pv=preview(o.dari,o.sampai);render()}}
     if(f.id==='fs'){const logo=o.nologo?'':o.logo.size?await shrink(o.logo):D.setting.logo;
       if(await call('setting',{nama:o.nama,logo}))alert('Pengaturan disimpan')}
