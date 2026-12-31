@@ -1,36 +1,40 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cashflow</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef4f0;--card:#fff;--ink:#12312b;--line:#c9d9d1;--main:#0f5c4a;--in:#127a43;--out:#b23a2e;--gold:#f2b441}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1b18;--card:#142823;--ink:#e3efe9;--line:#2c483f;--in:#5fd391;--out:#ff8a7c;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;font:15px 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--main);color:#fff}
-header img{width:44px;height:44px;object-fit:contain}h1{font-size:18px;margin:0;flex:1}h2{font-size:17px}
-nav{display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line)}
-nav button{background:none;color:inherit;border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap}
-nav button.on{border-color:var(--gold);font-weight:800}
-main{max-width:960px;margin:auto;padding:16px}
-button,input,select,textarea{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{cursor:pointer;font-weight:600}.p{background:var(--main);color:#fff;border-color:var(--main)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1b2a3a;--line:#e1e5ea;--main:#17324d;--in:#17734a;--out:#b3362b;--gold:#c29a4b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1721;--card:#17222f;--ink:#e8edf3;--line:#2b3a4b;--main:#24486c;--in:#62d39b;--out:#ff8d80;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px max(16px,calc(50% - 480px));background:var(--main);color:#fff;border-bottom:3px solid var(--gold)}
+header img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+h1,h2,.saldo{font-family:Fraunces,Georgia,serif}h1{font-size:19px;margin:0;flex:1;min-width:140px}h2{font-size:18px;margin:0 0 12px}
+#menu{position:relative}#nav{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:220px;max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px #0004}
+#nav button{display:block;width:100%;text-align:left;border:0;padding:11px 12px}#nav .on{background:var(--bg);box-shadow:inset 3px 0 var(--gold)}
+main{max-width:992px;margin:auto;padding:20px 16px}
+button,input,select,textarea{font:inherit;padding:10px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+button{cursor:pointer;font-weight:600}.p{background:var(--main);color:#fff;border-color:var(--main)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 .f{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.saldo{font-size:clamp(30px,9vw,52px);font-weight:800;margin:6px 0}
-.w{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.saldo{font-size:clamp(32px,9vw,56px);margin:4px 0 14px}
+.w{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:13px}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--card)}
 .n{text-align:right}.due{background:#c62828;color:#fff;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}.in{color:var(--in)}.out{color:var(--out)}
-dialog{border:0;border-radius:12px;background:var(--card);color:var(--ink);width:min(360px,92vw)}dialog input{width:100%;margin-bottom:8px}
-@media print{header,nav,.np{display:none!important}body{background:#fff;color:#000}}
+td.due:first-child{background:#c62828}small{opacity:.7}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(360px,92vw)}dialog input{width:100%;margin-bottom:8px}
+@media(max-width:600px){form.f>input,form.f>select,form.f>button,.f>label{width:100%}}
+@media print{header,.np{display:none!important}body{background:#fff;color:#000}}
 </style></head><body>
-<header><img id="logo" alt="" hidden><h1 id="nama">Memuat…</h1><button id="auth"></button></header>
-<nav id="nav"></nav><main id="main">Memuat data…</main>
+<header><img id="logo" alt="" hidden><h1 id="nama">Memuat…</h1><div id="menu"><button id="mb" aria-haspopup="true">Menu ▾</button><nav id="nav" hidden></nav></div><button id="auth"></button></header>
+<main id="main">Memuat data…</main>
 <dialog id="dlg"><form method="dialog"><h2>Login admin</h2><input id="u" placeholder="User" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="p" value="ok">Masuk</button> <button value="x">Batal</button></form></dialog>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-const API='https://script.google.com/macros/s/AKfycbxfHmDlOTQbiuf_-cWmsTY0COeNjoJdDmL9wThRr_smCCHXyfjkhaXAqesD4cdliq1w/exec';
+const API='https://script.google.com/macros/s/AKfycbzXvBEj4qx6nECZqnZlejZxTJF0tSpLnW1CbGeSKc0IO2YI-E52y3XMqC8rSYP9JX7a/exec';
 const BLN='Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des'.split(' ');
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const rp=n=>'Rp '+Number(n).toLocaleString('id-ID'), today=()=>new Date().toLocaleDateString('sv');
-let D, token=sessionStorage.token||'', admin=false, tab='Saldo', hide=localStorage.hide==='1', edit=null, th=new Date().getFullYear(), pv=null;
+let em=null, D, token=sessionStorage.token||'', admin=false, tab='Saldo', hide=localStorage.hide==='1', edit=null, th=new Date().getFullYear(), pv=null;
 
 async function call(action,data,extra={}){
   document.body.style.cursor='wait';
@@ -54,15 +58,24 @@ const views={
     return `<div class="box">Sisa saldo kas<div class="saldo">${v(net(t))}</div><button id="eye">${hide?'Tampilkan':'Sembunyikan'} saldo</button>${admin?`<p class="in">Total masuk ${v(sum(t,'masuk'))}</p><p class="out">Total keluar ${v(sum(t,'keluar'))}</p>`:''}</div>`},
   'Dana Masuk':()=>kas('masuk'),
   'Dana Keluar':()=>kas('keluar'),
-  Iuran(){const names=[...new Set([...D.setting.anggota,...D.transaksi.map(r=>r.anggota).filter(Boolean)])];
-    let h=admin?`<form class="box" id="fi"><h2>Input iuran</h2><div class="f"><select name="anggota" required><option value="">Pilih anggota</option>${names.map(n=>`<option>${esc(n)}</option>`).join('')}</select><input name="tahun" type="number" value="${th}" required><input name="jumlah" type="number" min="1" placeholder="Nominal per bulan" required><input name="tanggal" type="date" value="${today()}" required></div><p class="f">${BLN.map((b,i)=>`<label><input type="checkbox" name="bulan" value="${i+1}">${b}</label>`).join('')}<label><input type="checkbox" id="all">Semua</label></p><button class="p">Simpan iuran</button></form>`:'';
-    return h+`<div class="box"><h2>Rekap iuran <input id="th" type="number" value="${th}" style="width:100px"></h2><p><span class="due">✕ merah</span> = belum dibayar</p><div class="w"><table><tr><th>Anggota${BLN.map(b=>'<th class="n">'+b).join('')}<th class="n">Total</tr>${names.map(n=>{let tot=0;return '<tr><td>'+esc(n)+BLN.map((_,i)=>{const r=D.transaksi.find(x=>x.anggota===n&&x.periode===th+'-'+String(i+1).padStart(2,'0'));if(r)tot+=r.jumlah;const due=!r&&th+'-'+String(i+1).padStart(2,'0')<=today().slice(0,7);return `<td class="n ${r?'in':due?'due':''}">${r?r.jumlah.toLocaleString('id-ID'):due?'✕':'-'}`}).join('')+'<td class="n">'+rp(tot)}).join('')}</table></div>${names.length?'':'<p>Belum ada anggota. Admin dapat menambahkannya di Pengaturan.</p>'}</div>`},
+  Iuran(){const aktif=D.anggota.filter(a=>!a.hapus), names=D.anggota.filter(a=>!a.hapus||D.transaksi.some(r=>r.anggota===a.id&&r.periode.startsWith(th+'-')));
+    let h=admin?`<form class="box" id="fi"><h2>Input iuran</h2><div class="f"><select name="anggota" required><option value="">Pilih anggota</option>${aktif.map(a=>`<option value="${esc(a.id)}">${esc(a.nama)} (${esc(a.sekolah||'-')})</option>`).join('')}</select><input name="tahun" type="number" value="${th}" required><input name="jumlah" type="number" min="1" placeholder="Nominal per bulan" required><input name="tanggal" type="date" value="${today()}" required></div><p class="f">${BLN.map((b,i)=>`<label><input type="checkbox" name="bulan" value="${i+1}">${b}</label>`).join('')}<label><input type="checkbox" id="all">Semua</label></p><button class="p">Simpan iuran</button></form>`:'';
+    return h+`<div class="box"><h2>Rekap iuran <input id="th" type="number" value="${th}" style="width:100px"></h2><p><span class="due">✕ merah</span> = belum dibayar</p><p><input class="cari" placeholder="Cari nama atau sekolah"></p><div class="w"><table><tr><th>Anggota${BLN.map(b=>'<th class="n">'+b).join('')}<th class="n">Total</tr>${names.map(n=>{let tot=0;return '<tr><td>'+esc(n.nama)+'<br><small>'+esc(n.sekolah)+'</small>'+BLN.map((_,i)=>{const r=D.transaksi.find(x=>x.anggota===n.id&&x.periode===th+'-'+String(i+1).padStart(2,'0'));if(r)tot+=r.jumlah;const due=!r&&th+'-'+String(i+1).padStart(2,'0')<=today().slice(0,7);return `<td class="n ${r?'in':due?'due':''}">${r?r.jumlah.toLocaleString('id-ID'):due?'✕':'-'}`}).join('')+'<td class="n">'+rp(tot)}).join('')}</table></div>${names.length?'':'<p>Belum ada anggota. Admin dapat menambahkannya di Data Anggota.</p>'}</div>`},
+  'Data Anggota'(){const m=em||{}, l=D.anggota.filter(a=>!a.hapus);
+    return `<form class="box f" id="fm"><h2 style="width:100%">${em?'Edit':'Tambah'} anggota</h2><input name="nip" placeholder="NIP (jika ada)" value="${esc(m.nip)}" inputmode="numeric"><input name="nama" placeholder="Nama" value="${esc(m.nama)}" required><input name="sekolah" placeholder="Asal sekolah" value="${esc(m.sekolah)}"><button class="p">Simpan</button>${em?'<button type="button" id="batal">Batal</button>':''}</form><div class="box"><h2>Impor dari Excel</h2><p>Kolom: NIP, Nama, Asal Sekolah. Format kolom NIP sebagai Teks.</p><div class="f"><button id="tpl">Unduh template</button><input type="file" id="xl" accept=".xlsx,.xls,.csv"></div></div><div class="box"><h2>Daftar anggota (${l.length})</h2><input class="cari" placeholder="Cari NIP, nama, sekolah"><div class="w"><table><tr><th>Nama<th>NIP<th>Asal Sekolah<th></tr>${l.map(a=>`<tr><td>${esc(a.nama)}<td>${esc(a.nip||'-')}<td>${esc(a.sekolah)}<td><button data-em="${esc(a.id)}">Edit</button> <button data-xm="${esc(a.id)}">Hapus</button>`).join('')}</table></div></div>`},
   Arsip(){return `<form class="box np" id="fa"><h2>Buat arsip laporan</h2><div class="f"><button type="button" id="setahun">Setahun ${th}</button><label>Dari <input type="month" name="dari" value="${pv?.dari||th+'-01'}" required></label><label>Sampai <input type="month" name="sampai" value="${pv?.sampai||th+'-12'}" required></label><button class="p">Preview</button></div></form>${pv?report():''}<div class="box np"><h2>Arsip tersimpan</h2>${D.arsip.map(a=>`<p class="f">${esc(a.dari)} s.d. ${esc(a.sampai)} (dibuat ${esc(a.dibuat.slice(0,10))}) <button data-open="${esc(a.id)}">Lihat</button><button data-rm="${esc(a.id)}">Hapus</button></p>`).join('')||'<p>Belum ada arsip.</p>'}</div>`},
-  Pengaturan(){const s=D.setting;return `<form class="box" id="fs"><h2>Organisasi</h2><p><input name="nama" value="${esc(s.nama)}" required></p><p>Logo <input type="file" name="logo" accept="image/*"> <label><input type="checkbox" name="nologo">Hapus logo</label></p><p>Anggota, satu nama per baris<br><textarea name="anggota" rows="6" style="width:100%">${esc(s.anggota.join('\n'))}</textarea></p><button class="p">Simpan pengaturan</button></form><div class="box"><h2>Backup dan restore</h2><div class="f"><button id="bk">Unduh backup</button><label>Restore dari file <input type="file" id="rs" accept=".json"></label></div></div><form class="box f" id="fp"><h2 style="width:100%">Ganti password</h2><input type="password" name="lama" placeholder="Password lama" autocomplete="current-password" required><input type="password" name="baru" minlength="8" placeholder="Password baru (min. 8)" autocomplete="new-password" required><input type="password" name="ulang" placeholder="Ulangi password baru" autocomplete="new-password" required><button>Ganti password</button></form>`}
+  Pengaturan(){const s=D.setting;return `<form class="box" id="fs"><h2>Organisasi</h2><p><input name="nama" value="${esc(s.nama)}" required></p><p>Logo <input type="file" name="logo" accept="image/*"> <label><input type="checkbox" name="nologo">Hapus logo</label></p><button class="p">Simpan pengaturan</button></form><div class="box"><h2>Backup dan restore</h2><div class="f"><button id="bk">Unduh backup</button><label>Restore dari file <input type="file" id="rs" accept=".json"></label></div></div><form class="box f" id="fp"><h2 style="width:100%">Ganti password</h2><input type="password" name="lama" placeholder="Password lama" autocomplete="current-password" required><input type="password" name="baru" minlength="8" placeholder="Password baru (min. 8)" autocomplete="new-password" required><input type="password" name="ulang" placeholder="Ulangi password baru" autocomplete="new-password" required><button>Ganti password</button></form>`}
 };
 function kas(j){
   const e=edit||{};
-  return (admin?`<form class="box f" id="fk" data-j="${j}"><input type="date" name="tanggal" value="${esc(e.tanggal||today())}" required><input name="ket" placeholder="Keterangan" value="${esc(e.ket)}" required><input type="number" name="jumlah" min="1" placeholder="Jumlah (Rp)" value="${e.jumlah||''}" required><button class="p">${edit?'Simpan perubahan':'Tambah'}</button>${edit?'<button type="button" id="batal">Batal</button>':''}</form>`:'')+'<div class="box">'+table(D.transaksi.filter(r=>r.jenis===j),admin)+'</div>';
+  return (admin?`<form class="box f" id="fk" data-j="${j}"><input type="date" name="tanggal" value="${esc(e.tanggal||today())}" required><input name="ket" placeholder="Keterangan" value="${esc(e.ket)}" required><input type="number" name="jumlah" min="1" placeholder="Jumlah (Rp)" value="${e.jumlah||''}" required><button class="p">${edit?'Simpan perubahan':'Tambah'}</button>${edit?'<button type="button" id="batal">Batal</button>':''}</form>`:'')+daftar(j);
+}
+function daftar(j){
+  const all=D.transaksi.filter(r=>r.jenis===j);
+  if(j==='keluar') return '<div class="box">'+table(all,admin)+'</div>';
+  const iur=all.filter(r=>r.periode), lain=all.filter(r=>!r.periode);
+  const tahun=[...new Set(iur.map(r=>r.periode.slice(0,4)))].sort().reverse();
+  return `<div class="box"><h2>Total dana masuk: ${rp(sum(all,'masuk'))}</h2><div class="w"><table><tr><th>Sumber<th class="n">Jumlah</tr>${tahun.map(t=>`<tr><td>Iuran anggota ${esc(t)}<td class="n in">${rp(sum(iur.filter(r=>r.periode.startsWith(t)),'masuk'))}`).join('')}<tr><td>Dana masuk lainnya<td class="n in">${rp(sum(lain,'masuk'))}</table></div></div><div class="box"><h2>Dana masuk lainnya</h2>${table(lain,admin)}</div>${iur.length?`<details class="box"><summary>Rincian pembayaran iuran</summary>${table(iur,admin)}</details>`:''}`;
 }
 function report(){
   const m=sum(pv.rows,'masuk'), k=sum(pv.rows,'keluar');
@@ -72,9 +85,10 @@ function render(){
   const s=D.setting; $('#nama').textContent=document.title=s.nama;
   $('#logo').hidden=!s.logo; if(s.logo.startsWith('data:image/')) $('#logo').src=s.logo;
   $('#auth').textContent=admin?'Keluar':'Login admin';
-  const tabs=Object.keys(views).filter(t=>admin||!['Arsip','Pengaturan'].includes(t));
+  const tabs=Object.keys(views).filter(t=>admin||!['Data Anggota','Arsip','Pengaturan'].includes(t));
   if(!tabs.includes(tab)) tab='Saldo';
   $('#nav').innerHTML=tabs.map(t=>`<button class="${t===tab?'on':''}" data-tab="${t}">${t}</button>`).join('');
+  $('#mb').textContent=tab+' ▾';
   $('#main').innerHTML=views[tab]();
 }
 const shrink=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,160/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/png'))};i.onerror=()=>no(Error('Gambar tidak terbaca'));i.src=URL.createObjectURL(f)});
@@ -82,13 +96,19 @@ function unduh(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='backup-kas-'+today()+'.json';a.click();
 }
 document.onclick=e=>{
+  if(!e.target.closest('#menu')) $('#nav').hidden=true;
   const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(b.id==='mb'){$('#nav').hidden=!$('#nav').hidden;return}
+  if(d.tab){$('#nav').hidden=true;em=null}
+  if(d.em){em=D.anggota.find(a=>a.id===d.em);render();scrollTo(0,0);return}
+  if(d.xm){if(confirm('Hapus anggota ini? Riwayat iurannya tetap tersimpan.'))call('hapusAnggota',{id:d.xm});return}
+  if(b.id==='tpl'){const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet([['NIP','Nama','Asal Sekolah'],['198001012005011001','Contoh Nama (hapus baris ini)','SDN 1']]),'Anggota');XLSX.writeFile(w,'template-anggota.xlsx');return}
   if(d.tab){tab=d.tab;edit=pv=null;render()}
   else if(b.id==='auth'){if(admin){token='';sessionStorage.clear();admin=false;call('load')}else $('#dlg').showModal()}
   else if(b.id==='eye'){hide=!hide;localStorage.hide=hide?'1':'0';render()}
   else if(d.edit){edit=D.transaksi.find(r=>r.id===d.edit);tab=edit.jenis==='masuk'?'Dana Masuk':'Dana Keluar';render();scrollTo(0,0)}
   else if(d.del){if(confirm('Hapus transaksi ini?'))call('hapus',{id:d.del})}
-  else if(b.id==='batal'){edit=null;render()}
+  else if(b.id==='batal'){edit=em=null;render()}
   else if(b.id==='setahun'){pv={dari:th+'-01',sampai:th+'-12',awal:0,rows:[]};pv=preview(pv.dari,pv.sampai);render()}
   else if(b.id==='arsipkan'){if(confirm('Arsipkan laporan ini?'))call('arsip',{dari:pv.dari,sampai:pv.sampai}).then(ok=>{if(ok){pv=null;render()}})}
   else if(d.open){const a=D.arsip.find(x=>x.id===d.open);pv={...a.isi,dari:a.dari,sampai:a.sampai,saved:true};render()}
@@ -100,6 +120,18 @@ function preview(dari,sampai){
 }
 document.onchange=async e=>{
   const t=e.target;
+  if(t.id==='xl'&&t.files[0]){
+    try{const w=XLSX.read(await t.files[0].arrayBuffer());
+      const list=XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{defval:''}).map(r=>{
+        const k=Object.fromEntries(Object.entries(r).map(([a,b])=>[a.trim().toLowerCase(),b]));
+        if(typeof k.nip==='number'&&k.nip>9e15) throw Error('NIP terbaca sebagai angka dan tidak akurat. Ubah kolom NIP ke format Teks, lalu ketik ulang.');
+        return {nip:String(k.nip??'').trim(),nama:String(k.nama??'').trim(),sekolah:String(k['asal sekolah']??'').trim()};
+      }).filter(x=>x.nama);
+      if(!list.length) throw Error('Tidak ada data. Periksa judul kolom.');
+      if(confirm('Impor '+list.length+' anggota?')&&await call('importAnggota',{list})) alert('Impor selesai');
+    }catch(err){alert(err.message)}
+    t.value='';
+  }
   if(t.id==='th'){th=+t.value;render()}
   if(t.id==='all') document.querySelectorAll('[name=bulan]').forEach(c=>c.checked=t.checked);
   if(t.id==='rs'&&t.files[0]){
@@ -108,6 +140,10 @@ document.onchange=async e=>{
     }catch{alert('File backup tidak valid')}
   }
 };
+document.oninput=e=>{
+  if(e.target.matches('.cari')){const q=e.target.value.toLowerCase();e.target.closest('.box').querySelectorAll('tr').forEach((r,i)=>{if(i)r.hidden=!r.textContent.toLowerCase().includes(q)})}
+};
+document.onkeydown=e=>{if(e.key==='Escape')$('#nav').hidden=true};
 document.onsubmit=async e=>{
   const f=e.target; if(f.method==='dialog'){
     if(e.submitter.value==='ok') call('login',null,{user:$('#u').value,pass:$('#pw').value}).then(()=>$('#pw').value='');
@@ -116,10 +152,11 @@ document.onsubmit=async e=>{
   e.preventDefault(); const q=new FormData(f), o=Object.fromEntries(q), btn=e.submitter; btn.disabled=true;
   try{
     if(f.id==='fk'){const old=edit; edit=null; if(!await call('simpan',{...old,...o,jenis:f.dataset.j})) edit=old}
+    if(f.id==='fm'){const old=em;em=null;if(!await call('anggota',{...old,...o}))em=old}
     if(f.id==='fi'){th=+o.tahun;await call('iuran',{...o,bulan:q.getAll('bulan')})}
     if(f.id==='fa'){if(o.dari>o.sampai)alert('Periode terbalik');else{pv=preview(o.dari,o.sampai);render()}}
     if(f.id==='fs'){const logo=o.nologo?'':o.logo.size?await shrink(o.logo):D.setting.logo;
-      if(await call('setting',{nama:o.nama,logo,anggota:o.anggota.split('\n').map(x=>x.trim()).filter(Boolean)}))alert('Pengaturan disimpan')}
+      if(await call('setting',{nama:o.nama,logo}))alert('Pengaturan disimpan')}
     if(f.id==='fp'&&o.baru!==o.ulang)alert('Password baru tidak sama');
     else if(f.id==='fp'&&await call('password',o)){alert('Password diganti, silakan login lagi');token='';sessionStorage.clear();call('load')}
   }catch(err){alert(err.message)}
